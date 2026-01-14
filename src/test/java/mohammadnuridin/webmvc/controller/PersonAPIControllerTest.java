@@ -1,6 +1,5 @@
 package mohammadnuridin.webmvc.controller;
 
-import mohammadnuridin.webmvc.model.CreateAddressRequest;
 import mohammadnuridin.webmvc.model.CreatePersonRequest;
 import mohammadnuridin.webmvc.model.CreateSocialMediaRequest;
 import org.hamcrest.Matchers;
@@ -15,12 +14,9 @@ import tools.jackson.databind.ObjectMapper;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
-
-import static org.springframework.test.web.servlet.MockMvcBuilder.*;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -32,7 +28,7 @@ class PersonAPIControllerTest {
     private ObjectMapper objectMapper;
 
     @Test
-    void createPerson() throws Exception{
+    void createPerson() throws Exception {
         CreatePersonRequest request = new CreatePersonRequest();
         request.setFirstName("Eko");
         request.setMiddleName("Kurniawan");
@@ -58,7 +54,7 @@ class PersonAPIControllerTest {
     }
 
     @Test
-    void createPersonValidationError() throws Exception{
+    void createPersonValidationError() throws Exception {
         CreatePersonRequest request = new CreatePersonRequest();
         request.setMiddleName("Kurniawan");
         request.setLastName("Khannedy");
